@@ -67,5 +67,19 @@ else:
 lex = fill_lexicon(lex)
 save_lexicon(lex, FILENAME)
 
-for headword, gloss in lex.items():
-    print (headword, "=", gloss)
+def wholegloss():
+    for headword, gloss in lex.items():
+        print (headword, "=", gloss)
+
+
+def lookup():
+    query = input("Word: ")
+    if query in lex:
+        print(lex[query])
+    elif query in lex.values():
+        for headword, gloss in lex.items():
+            if gloss == query:
+                print(headword)
+    else: print("Not found in lexicon.")
+
+lookup()
