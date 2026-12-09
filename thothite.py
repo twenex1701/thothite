@@ -36,10 +36,7 @@ def unique_words(word_count):
 def fill_lexicon(lexicon):
     for gloss in GLOSSES:
         if gloss not in lexicon.values():
-            candidate = word(random.randint(1, 3))
-            while candidate in lexicon:
-                candidate = word(random.randint(1, 3))
-            lexicon[candidate] = gloss
+            lexicon[new_word(lexicon)] = gloss
     return lexicon
 
 
@@ -56,16 +53,6 @@ def load_lexicon(filename):
             lexicon[headword] = gloss
     return lexicon
 
-FILENAME = "thothite.tsv"
-
-if os.path.exists(FILENAME):
-    lex = load_lexicon(FILENAME)
-
-else:
-    lex = {}
-
-lex = fill_lexicon(lex)
-save_lexicon(lex, FILENAME)
 
 def wholegloss():
     for headword, gloss in lex.items():
@@ -82,4 +69,39 @@ def lookup():
                 print(headword)
     else: print("Not found in lexicon.")
 
-lookup()
+def new_word(lexicon):
+    candidate = word(random.randint(1, 3))
+    while candidate in lexicon:
+        candidate = word(random.randint(1, 3))
+    return candidate
+
+def add_word():
+    newgloss = input("English gloss? ")
+    if newgloss in lex.values():
+        print("That's already in the lexicon!")
+    else:
+        headword = new_word(lex)
+        lex[headword] = newgloss
+        save_lexicon(lex, FILENAME)
+        print(headword, "=", newgloss)
+
+FILENAME = "thothite.tsv"
+
+if os.path.exists(FILENAME):
+    lex = load_lexicon(FILENAME)
+
+else:
+    lex = {}
+
+lex = fill_lexicon(lex)
+save_lexicon(lex, FILENAME)
+
+choice = input("(L)ookup or (A)dd? ").upper()
+
+if choice == "L":
+    lookup()
+elif choice == "A":
+    add_word()
+else:
+    print("Unknown command.")
+
